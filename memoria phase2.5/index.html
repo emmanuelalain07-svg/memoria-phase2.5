@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d24">
+<title>MÉMORIA — Phase 1 : Configuration du plateau</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="cosmos">
+<div class="backdrop" aria-hidden="true"><div class="aurora"></div><div class="world-art"><div class="planet"></div><div class="orbit"></div><div class="orbit"></div></div><div class="horizon"></div><canvas id="sky"></canvas></div>
+<main class="shell">
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true">✧</div>MÉMORIA</div>
+  <div class="topactions">
+    <button class="control" id="sound" aria-pressed="false" title="Activer le son"><span class="ico" id="soundIcon" aria-hidden="true">♪</span><span id="soundLabel">Son : off</span></button>
+    <button class="control" id="help" title="Comment jouer"><span class="ico" aria-hidden="true">?</span><span class="long">Règles</span></button>
+    <button class="control" id="quickRestart" title="Recommencer" hidden><span class="ico" aria-hidden="true">↻</span><span class="long">Rejouer</span></button>
+    <button class="control" id="homeButton" title="Retour au menu" hidden><span class="ico" aria-hidden="true">⌂</span><span class="long">Menu</span></button>
+  </div>
+</header>
+<section class="menu-screen" id="menuScreen" aria-label="Menu principal">
+  <div class="menu-hero">
+    <div class="menu-intro"><div class="overline">Jeu de mémoire</div><h1 tabindex="-1" id="menuTitle">MÉMORIA</h1><p>Observe les cartes, mémorise leur emplacement et retrouve toutes les paires. Choisis ton univers et ton défi.</p></div>
+    <div class="menu-art" aria-hidden="true"><div class="art-ring"></div><div class="art-ring r2"></div><div class="art-card left">✦</div><div class="art-card right">◇</div><div class="art-card center" id="menuEmblem">🪐</div><span class="art-star s1">✧</span><span class="art-star s2">✦</span><span class="art-star s3">✦</span></div>
+  </div>
+  <div class="menu-options">
+    <section class="panel menu-panel" aria-labelledby="universeTitle">
+      <h2 id="universeTitle">Choisis ton univers</h2>
+      <div class="menu-worlds">
+        <button class="realm" data-world="cosmos" aria-pressed="true"><span class="select-tick" aria-hidden="true">✓</span><span class="realm-icon" aria-hidden="true">🪐</span><strong>Constellations</strong><small>Étoiles et planètes</small></button>
+        <button class="realm" data-world="forest" aria-pressed="false"><span class="select-tick" aria-hidden="true">✓</span><span class="realm-icon" aria-hidden="true">🍄</span><strong>Forêt enchantée</strong><small>Magie et créatures</small></button>
+        <button class="realm" data-world="ocean" aria-pressed="false"><span class="select-tick" aria-hidden="true">✓</span><span class="realm-icon" aria-hidden="true">🪼</span><strong>Abysses</strong><small>Trésors des océans</small></button>
+      </div>
+    </section>
+    <section class="panel menu-panel" aria-labelledby="difficultyTitle">
+      <h2 id="difficultyTitle">Choisis ta difficulté</h2>
+      <div class="menu-levels">
+        <button class="menu-level" data-level="easy" aria-pressed="true"><span class="level-bars" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Facile</strong><small>12 cartes · 30 s pour mémoriser</small></span><span class="select-tick" aria-hidden="true">✓</span></button>
+        <button class="menu-level" data-level="normal" aria-pressed="false"><span class="level-bars" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Difficile</strong><small>16 cartes · 22 s pour mémoriser</small></span><span class="select-tick" aria-hidden="true">✓</span></button>
+        <button class="menu-level" data-level="hard" aria-pressed="false"><span class="level-bars" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>Très difficile</strong><small>24 cartes · 16 s pour mémoriser</small></span><span class="select-tick" aria-hidden="true">✓</span></button>
+      </div>
+    </section>
+  </div>
+  <div class="menu-start">
+    <div class="menu-summary"><strong id="menuSummary">Constellations · Facile</strong><small id="menuInfo">6 paires · 30 secondes d’observation</small></div>
+    <button id="startGame" class="primary launch"><span>Jouer maintenant</span><span aria-hidden="true">›</span></button>
+  </div>
+</section>
+<div class="game-screen" id="gameScreen" data-phase="menu" hidden>
+<section class="hero">
+  <div><div class="overline">Jeu de mémoire</div><h1 tabindex="-1" id="gameTitle">MÉMORIA</h1><p>Retourne les cartes. Retrouve les paires. Bats ton record.</p></div>
+  <div class="level-visual"><div><strong id="worldTitle">Constellations</strong><small id="worldSubtitle">Univers cosmique</small></div><div class="mini-orb" id="worldEmblem" aria-hidden="true">🪐</div></div>
+</section>
+<section class="stats" aria-label="Statistiques de la partie">
+  <div class="stat" id="movesStat"><div class="stat-icon" aria-hidden="true">↻</div><div><label>Coups</label><strong id="moves">0</strong></div></div>
+  <div class="stat"><div class="stat-icon" aria-hidden="true">◷</div><div><label>Temps</label><strong id="timer">00:00</strong></div></div>
+  <div class="stat" id="pairsStat"><div class="stat-icon" aria-hidden="true">◇</div><div><label>Paires</label><strong><span id="pairs">0</span><span id="total">/8</span></strong></div></div>
+  <div class="stat score" id="scoreStat"><div class="stat-icon" aria-hidden="true">✦</div><div><label>Score</label><strong id="score">0</strong></div></div>
+</section>
+<div class="layout">
+  <section class="panel game-panel" aria-label="Plateau du jeu">
+    <div class="board-header"><h2>Plateau de jeu</h2><div class="status" id="status" role="status"><span class="dot"></span><span id="message">À toi de jouer !</span></div></div>
+    <div class="phase-strip"><span class="phase-label" id="phaseLabel">Paires retrouvées</span><strong class="phase-value" id="phaseValue">0/6</strong></div>
+    <div class="progress" id="previewProgress" role="progressbar" aria-label="Temps de mémorisation restant" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30" hidden><i id="previewBar"></i></div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Paires retrouvées" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="progressBar"></i></div>
+    <div class="board" id="board" aria-label="Cartes à associer"></div>
+    <div class="game-footer"><span id="instruction">Choisis deux cartes identiques pour former une paire.</span><span class="combo" id="combo">Série : 0</span></div>
+  </section>
+  <aside class="panel side">
+    <h2>Ta partie</h2>
+    <div class="session-details">
+      <div class="session-row"><span>Univers</span><strong id="sessionWorld">Constellations</strong></div>
+      <div class="session-row"><span>Difficulté</span><strong id="sessionLevel">Facile</strong></div>
+      <div class="session-row"><span>Cartes</span><strong id="sessionCards">12</strong></div>
+      <div class="session-row"><span>Mémorisation</span><strong id="sessionDuration">30 s</strong></div>
+    </div>
+    <div class="rule"></div>
+    <div class="record"><span aria-hidden="true">🏆</span><div><strong>Ton meilleur score</strong><small id="recordText">Aucun record pour ce niveau.</small></div></div>
+    <button class="primary" id="restart">↻ &nbsp; Nouvelle partie</button>
+    <button class="control" id="backMenu">⌂ &nbsp; Menu principal</button>
+  </aside>
+</div>
+</div>
+<footer class="footer">Mémoria • Joue hors connexion, à ton rythme.</footer>
+</main>
+<dialog id="victory" aria-labelledby="winTitle">
+  <div class="victory-art" aria-hidden="true">🏆</div><h2 id="winTitle">Félicitations !</h2><p>Tu as retrouvé toutes les paires.</p>
+  <div class="result-grid"><div><span>Coups</span><strong id="finalMoves">0</strong></div><div><span>Temps</span><strong id="finalTime">00:00</strong></div><div><span>Score</span><strong id="finalScore">0</strong></div></div>
+  <div class="newrecord" id="newrecord" hidden>✦ Nouveau record personnel !</div>
+  <button class="primary" id="playAgain" autofocus>↻ &nbsp; Rejouer</button><button class="control" id="viewBoard">Revoir le plateau</button><button class="control" id="victoryMenu">⌂ &nbsp; Menu principal</button>
+</dialog>
+<dialog id="rules" aria-labelledby="rulesTitle"><h2 id="rulesTitle">Comment jouer ?</h2><ul class="help-copy"><li><b>Mémorise toutes les cartes</b> pendant le compte à rebours (30 s, 22 s ou 16 s selon la difficulté). Elles se retournent automatiquement avant le début de la partie.</li><li><b>Retourne 2 cartes</b> en cliquant dessus : chaque tentative compte comme un coup.</li><li><b>Une paire identique</b> reste visible et rapporte 100 points. Les réussites consécutives donnent 20 points bonus par niveau de série supplémentaire.</li><li><b>Une erreur</b> coûte 10 points (minimum 0), puis les cartes se retournent automatiquement et la série revient à 0.</li><li><b>Le chronomètre</b> démarre à ta première carte et s'arrête à la dernière paire.</li><li>Retrouve toutes les paires et améliore ton meilleur score pour chaque difficulté et univers.</li></ul><button class="primary" id="closeRules">C'est parti !</button></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Nouvelle partie ?</h2><p>Ta partie actuelle sera abandonnée. Tu veux continuer ?</p><button class="primary" id="confirmYes">Oui, recommencer</button><button class="control" id="confirmNo" autofocus>Continuer ma partie</button></dialog>
+
+<script src="script.js" defer></script>
+</body>
+</html>
